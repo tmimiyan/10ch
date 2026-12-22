@@ -3,6 +3,7 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js";
+import { isAdmin } from "./util.js";
 
 function safeImageURL(value) {
   return /^https:\/\//i.test(String(value || "")) ? String(value) : "";
@@ -60,6 +61,12 @@ export function initAccountMenu() {
     loginLink.hidden = true;
     profileLink.href = `./profile.html?uid=${encodeURIComponent(user.uid)}`;
     renderAvatar(null, user);
-    stopProfileListener = onSnapshot(doc(db, "profiles", user.uid), (snapshot) => renderAvatar(snapshot.data(), user), () => renderAvatar(null, user));
+    let adminLink = panel.querySelector(".account-management-link");
+    if (isAdmin(user) && !adminLink) { adminLink = document.createElement("a"); adminLink.className = "account-management-link"; adminLink.href = "./account-management.html"; adminLink.textContent = "アカウント管理"; panel.insertBefore(adminLink, logoutButton); }
+    if (!isAdmin(user)) adminLink?.remove();
+    stopProfileListener = onSnapshot(doc(db, "profiles", user.uid), async (snapshot) => {
+      const profile = snapshot.data(); renderAvatar(profile, user);
+      if (profile?.isBanned === true) { await signOut(auth); location.replace("./login.html?reason=banned"); }
+    }, () => renderAvatar(null, user));
   });
 }
