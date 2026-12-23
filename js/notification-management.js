@@ -1,0 +1,10 @@
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { doc, onSnapshot, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { auth, db } from "./firebase.js";
+import { $, firebaseMessage, isAdmin, showToast } from "./util.js";
+import { initTheme } from "./theme.js";
+import { initAccountMenu } from "./account-menu.js?v=20260901-3";
+initTheme(); initAccountMenu();
+const input = $("#global-notifications-enabled");
+onAuthStateChanged(auth, (user) => { if (!isAdmin(user)) { location.replace("./index.html"); return; } onSnapshot(doc(db, "siteSettings", "notifications"), (snapshot) => { input.checked = snapshot.data()?.notificationsEnabled !== false; }, console.warn); });
+input.addEventListener("change", async () => { input.disabled = true; try { await setDoc(doc(db, "siteSettings", "notifications"), { notificationsEnabled: input.checked, updatedAt: serverTimestamp() }, { merge: true }); showToast(input.checked ? "全体通知をオンにしました。" : "全体通知をオフにしました。"); } catch (error) { input.checked = !input.checked; showToast(firebaseMessage(error)); } finally { input.disabled = false; } });
