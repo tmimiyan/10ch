@@ -71,9 +71,9 @@ input,textarea { width:100%; padding:11px 12px; border:1px solid var(--line); bo
 .profile-avatar-wrap { position:relative; width:82px; min-width:82px; height:82px; }.profile-avatar-wrap .profile-avatar { width:100%; min-width:0; height:100%; }.profile-avatar-edit { position:absolute; right:-4px; bottom:-4px; display:grid; width:30px; height:30px; padding:0; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--surface); font-size:.85rem; cursor:pointer; box-shadow:var(--shadow); }.profile-avatar-form { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 10px; }.profile-avatar-form label { font-size:.85rem; font-weight:700; }.profile-avatar-form input { min-width:0; flex:1; padding:7px; font-size:.8rem; }.profile-avatar-form .button { min-height:36px; }
 
 /* Keep profile text beside the avatar and avoid blank status-message space. */
-.profile-header { display:grid; grid-template-columns:82px minmax(0,1fr); align-items:center; }
-.profile-details { min-width:0; }
-#profile-name-status:empty,#profile-bio-status:empty { display:none; }
+.profile-header { display:grid; grid-template-columns:82px minmax(0,1fr); align-items:start; }
+.profile-details { min-width:0; padding-top:clamp(10px,2vw,18px); }
+#profile-avatar-status:empty,#profile-name-status:empty,#profile-bio-status:empty { display:none; }
 #profile-name { flex:0 1 auto; }
 .profile-role-badge { flex:0 0 auto; align-self:center; margin-left:0; transform:translateY(-3px); }
 @media (max-width:560px) { .profile-header { grid-template-columns:64px minmax(0,1fr); } }
