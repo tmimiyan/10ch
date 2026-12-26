@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>通知管理 | 10ちゃんねる</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="shortcut icon" href="favicone.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="./css/style.css?v=20260902-2">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html">10ちゃんねる</a>
+      <nav class="header-actions" aria-label="ヘッダーメニュー">
+        <button class="icon-button theme-toggle" type="button" aria-label="テーマを切り替える">☾</button>
+        <a class="button button-primary login-link" href="./login.html">ログイン</a>
+        <div class="account-menu" hidden>
+          <button class="account-menu-button" type="button"><img class="account-avatar-image" hidden alt=""><span class="account-avatar-fallback" aria-hidden="true"></span></button>
+          <div class="account-menu-panel" hidden><a class="account-profile-link" href="./profile.html">プロフィール</a><button class="logout-button" type="button">ログアウト</button></div>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+      <a class="back-link" href="./index.html">← スレッド一覧へ</a>
+      <section class="panel">
+        <h1>通知管理</h1>
+        <p class="muted">全体通知をOFFにすると、個別設定に関係なくすべての端末への新規投稿通知を停止します。</p>
+        <label class="global-notification-switch"><span>全体通知</span><input id="global-notifications-enabled" type="checkbox" disabled><i aria-hidden="true"></i></label>
+      </section>
+      <section class="panel" aria-labelledby="notification-accounts-heading">
+        <h2 id="notification-accounts-heading">アカウント別通知設定</h2>
+        <p class="muted">主管理者以外のアカウントを表示します。本人も通知設定を変更できます。</p>
+        <div id="notification-account-list" class="notification-account-list" aria-live="polite"><p class="empty-state">読み込み中…</p></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./js/notification-management.js?v=20260902-1"></script>
+  </body>
+</html>
