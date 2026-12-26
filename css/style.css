@@ -74,5 +74,7 @@ input,textarea { width:100%; padding:11px 12px; border:1px solid var(--line); bo
 .profile-header { display:grid; grid-template-columns:82px minmax(0,1fr); align-items:center; }
 .profile-details { min-width:0; }
 #profile-name-status:empty,#profile-bio-status:empty { display:none; }
+#profile-name { flex:0 1 auto; }
+.profile-role-badge { flex:0 0 1.15em; align-self:center; margin-left:0; }
 @media (max-width:560px) { .profile-header { grid-template-columns:64px minmax(0,1fr); } }
 @media (max-width:560px) { .profile-avatar-wrap { width:64px; min-width:64px; height:64px; }.profile-avatar-form { align-items:stretch; flex-direction:column; }.profile-avatar-form .button { width:100%; } }
